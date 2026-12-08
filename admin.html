@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Precise Portal</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="assets/img/precise-mark.png">
+  <link rel="preconnect" href="https://fiwghyukmfggmdcermvr.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+  <div class="topbar-stripe" aria-hidden="true"></div>
+
+  <!-- กำลังตรวจสอบการเข้าสู่ระบบ -->
+  <div class="boot" id="boot-view" role="status">
+    <span class="boot-spinner" aria-hidden="true"></span><span>กำลังโหลด…</span>
+  </div>
+
+  <!-- เข้าสู่ระบบ: ใส่รหัสผ่านอย่างเดียว -->
+  <main class="login-view" id="login-view" hidden>
+    <div class="login-card">
+      <img class="login-logo" src="assets/img/precise-logo.png" alt="Precise" width="230" height="36">
+      <span class="admin-pill"><span data-icon="shield" data-size="14"></span>Admin</span>
+      <h1>จัดการเนื้อหา Portal</h1>
+      <p class="login-sub">ใส่รหัสผ่านผู้ดูแลระบบเพื่อแก้ไขหน้า ลิงก์ เอกสาร และรูปภาพ</p>
+      <form id="login-form" class="lock-form" novalidate>
+        <label class="field-label" for="login-pass">รหัสผ่าน</label>
+        <div class="field-pass">
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="รหัสผ่าน Admin" required>
+          <button class="pass-toggle" type="button" data-toggle-pass="login-pass" aria-label="แสดงรหัสผ่าน"><span data-icon="eye" data-size="18"></span></button>
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn" type="submit"><span data-icon="key" data-size="18"></span><span class="btn-label">เข้าสู่ระบบ</span></button>
+      </form>
+      <a class="login-back" href="./"><span data-icon="arrow-left" data-size="16"></span>กลับไปหน้า Portal</a>
+    </div>
+  </main>
+
+  <!-- หน้าจัดการ -->
+  <div class="admin-app" id="app-view" hidden>
+    <header class="admin-header">
+      <a class="admin-brand" href="admin.html" aria-label="Admin หน้าหลัก">
+        <img src="assets/img/precise-logo.png" alt="Precise" width="160" height="25">
+        <span class="admin-pill"><span data-icon="shield" data-size="14"></span>Admin</span>
+      </a>
+      <div class="admin-header-actions">
+        <a class="hbtn" id="view-site" href="./" target="_blank" rel="noopener"><span data-icon="eye" data-size="17"></span><span class="hide-sm">ดูหน้าเว็บ</span></a>
+        <button class="hbtn" type="button" data-act="change-password"><span data-icon="key" data-size="17"></span><span class="hide-sm">เปลี่ยนรหัสผ่าน</span></button>
+        <button class="hbtn" type="button" data-act="logout"><span data-icon="log-out" data-size="17"></span><span class="hide-sm">ออกจากระบบ</span></button>
+      </div>
+    </header>
+    <div class="admin-layout">
+      <aside class="admin-side" aria-label="รายการหน้า">
+        <div class="side-top">
+          <h2>หน้าในเว็บไซต์</h2>
+          <button class="mini-btn" type="button" data-act="new-page" data-parent=""><span data-icon="plus" data-size="16"></span>เพิ่มหมวดหมู่</button>
+        </div>
+        <div class="side-search"><span data-icon="search" data-size="16"></span><input id="tree-filter" type="search" placeholder="ค้นหาหน้า…" aria-label="ค้นหาหน้า"></div>
+        <nav class="page-tree" id="page-tree"></nav>
+      </aside>
+      <main class="admin-main" id="editor" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/supabase-js-2.119.2.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

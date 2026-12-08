@@ -6,8 +6,10 @@
   <title>Precise Portal</title>
   <meta name="description" content="ศูนย์รวมลิงก์ ระบบงาน และข้อมูลสำคัญขององค์กร">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='18' width='9' height='16' rx='3' fill='%23F58220'/%3E%3Crect x='13.5' y='10' width='9' height='24' rx='3' fill='%233DAE49'/%3E%3Crect x='25' y='2' width='9' height='32' rx='3' fill='%230067B1'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="assets/img/precise-mark.png">
+  <link rel="apple-touch-icon" href="assets/img/precise-mark.png">
 
+  <link rel="preconnect" href="https://fiwghyukmfggmdcermvr.supabase.co" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
@@ -16,19 +18,10 @@
 <body>
   <a class="skip-link" href="#main" data-skip>ข้ามไปยังเนื้อหา</a>
 
-  <!-- โลโก้สามสี (ใช้เมื่อยังไม่ได้ใส่ไฟล์โลโก้จริงใน data/portal-data.js) -->
-  <template id="brand-mark-tpl">
-    <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-      <rect class="b1" x="2" y="18" width="9" height="16" rx="3"/>
-      <rect class="b2" x="13.5" y="10" width="9" height="24" rx="3"/>
-      <rect class="b3" x="25" y="2" width="9" height="32" rx="3"/>
-    </svg>
-  </template>
-
   <div class="topbar-stripe" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" id="brand" href="#/"></a>
+      <a class="brand" id="brand" href="#/"><img class="brand-logo" src="assets/img/precise-logo.png" alt="Precise" width="192" height="30"></a>
       <div class="header-actions">
         <button class="search-trigger" type="button" data-open-search aria-label="ค้นหา (กด /)">
           <span data-icon="search" data-size="19"></span>
@@ -55,6 +48,7 @@
       <div class="footer-links">
         <span id="footer-note"></span>
         <a href="#/favorites">รายการโปรด</a>
+        <a href="admin.html">สำหรับผู้ดูแล</a>
       </div>
     </div>
   </footer>
@@ -80,10 +74,20 @@
     </div>
   </div>
 
+  <!-- ดูรูปขนาดใหญ่ (แกลเลอรี) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ดูรูป" hidden>
+    <button class="lb-btn lb-close" type="button" aria-label="ปิด"><span data-icon="x" data-size="22"></span></button>
+    <button class="lb-btn lb-prev" type="button" aria-label="รูปก่อนหน้า"><span data-icon="arrow-left" data-size="22"></span></button>
+    <button class="lb-btn lb-next" type="button" aria-label="รูปถัดไป"><span data-icon="arrow-right" data-size="22"></span></button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- 1) เนื้อหา  2) ไอคอน  3) แอป -->
-  <script src="data/portal-data.js"></script>
+  <!-- เนื้อหาโหลดจากฐานข้อมูล (แก้ไขได้ที่ admin.html) -->
+  <script src="assets/vendor/supabase-js-2.119.2.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/store.js"></script>
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
